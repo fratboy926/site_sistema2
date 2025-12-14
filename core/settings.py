@@ -64,6 +64,8 @@ INSTALLED_APPS = [
     'core',
     'base',
     'pages',
+    'contas',
+
 
 ]
 
@@ -87,6 +89,7 @@ THIRD_APPS = [ # são as Lib/app que instalamos no projeto
 
 PROJECT_APPS = [ # são os apps que criamos no projeto 
           'base',		# update 11/03/2024
+          'apps.contas',
         # 'apps.myapp',   # Removido esses apps que nao criamos ainda.
 ]
 
@@ -112,6 +115,9 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'core.wsgi.application'
+
+
+AUTH_USER_MODEL = 'contas.MyUser'  # update 11/03/2024
 
 
 # Database
