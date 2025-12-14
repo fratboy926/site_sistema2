@@ -23,6 +23,7 @@ from django.conf.urls.static import static
 import logging
 from django.http import JsonResponse
 from base import views as base_views
+from django.urls import path, include 
 
 logger = logging.getLogger('requestlogs')
 
@@ -44,7 +45,10 @@ def test_logging_view(request):
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('test-logging/', test_logging_view, name='test_logging'),
-    path('base/', base_views.base_view, name='base')
+    path('base/', base_views.base_view, name='base'),
+    
+    path('', include('pages.urls')),
+
 
 ]
 
