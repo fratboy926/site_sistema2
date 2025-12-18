@@ -1,0 +1,8 @@
+<h1>Página inicial</h1>
+
+{% if user.is_authenticated %}
+    <p>Bem-vindo, {{ user.email }}</p>
+{% else %}
+    <a href="/login/">Login</a> |
+    <a href="/register/">Cadastrar</a>
+{% endif %}

@@ -1,9 +1,6 @@
 from django.urls import path
-from pages import views
-
+from django.views.generic import TemplateView  # 👈 IMPORT OBRIGATÓRIO
 
 urlpatterns = [
-    path('', views.index, name='home'),
-    
-
+    path("", TemplateView.as_view(template_name="index.html"), name="home"),
 ]

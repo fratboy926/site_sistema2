@@ -15,6 +15,8 @@ import sys
 import logging
 from django.http import JsonResponse
 
+from corsheaders.defaults import default_headers
+
 
 from dotenv import load_dotenv 
 
@@ -65,6 +67,7 @@ INSTALLED_APPS = [
     'base',
     'pages',
     'contas',
+    'corsheaders',
 
 
 ]
@@ -72,6 +75,8 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    #'django_session_timeout.middleware.SessionTimeoutMiddleware',
+    'corsheaders.middleware.CorsMiddleware', # CORS
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -130,7 +135,45 @@ DATABASES = {
     }
 }
 
+# timeout tempo de inatividate no sistema
+SESSION_EXPIRE_SECONDS = 1800 
+SESSION_EXPIRE_AFTER_LAST_ACTIVITY = True
+#SESSION_EXPIRE_AFTER_LAST_ACTIVITY_GRACE_PERIOD = 60  
+SESSION_TIMEOUT_REDIRECT = 'http://localhost:8000/contas/timeout/'
 
+# Tempo da sessão (em segundos)
+SESSION_COOKIE_AGE = 60 * 30  # 30 minutos
+
+# Renova sessão a cada request
+SESSION_SAVE_EVERY_REQUEST = True
+
+# Expira quando fechar o navegador (opcional)
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+
+
+LOGIN_URL = "/login/"
+LOGIN_REDIRECT_URL = "/"
+LOGOUT_REDIRECT_URL = "/login/"
+
+#LOGIN_URL = 'login'
+#LOGIN_REDIRECT_URL = '/'
+#LOGOUT_REDIRECT_URL = '/'
+
+
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/contas/login/'
+
+AUTHENTICATION_BACKENDS = [
+    "django.contrib.auth.backends.ModelBackend",
+]
+
+AUTH_USER_MODEL = "contas.MyUser"
+
+#AUTH_USER_MODEL = "accounts.MyUser" 
+
+#LOGIN_URL = '/login/'
+#LOGIN_REDIRECT_URL = '/'
+#LOGOUT_REDIRECT_URL = '/login/'
 
 
 # Password validation
