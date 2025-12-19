@@ -1,5 +1,5 @@
 <h1>Página inicial</h1>
-
+{% load static %}
 {% if user.is_authenticated %}
     <p>Bem-vindo, {{ user.email }}</p>
 {% else %}

@@ -48,7 +48,8 @@ urlpatterns = [
     path('base/', base_views.base_view, name='base'),
 
     path('', include('pages.urls')),
-    path('contas/', include('contas.urls')),
+   # path('contas/', include('contas.urls')),
+    path('accounts/', include('django.contrib.auth.urls')),
  ]
 
 urlpatterns += [

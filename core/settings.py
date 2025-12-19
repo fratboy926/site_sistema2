@@ -16,12 +16,16 @@ import logging
 from django.http import JsonResponse
 
 from corsheaders.defaults import default_headers
+from pathlib import Path
 
 
 from dotenv import load_dotenv 
 
+from django.contrib.messages import constants
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+#BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 TEMPLATE_DIR = os.path.join(BASE_DIR,'templates')
 
@@ -83,20 +87,21 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'requestlogs.middleware.RequestLogsMiddleware',
+    
 ]
 #]
 
-THIRD_APPS = [ # são as Lib/app que instalamos no projeto
+#THIRD_APPS = [ # são as Lib/app que instalamos no projeto
     #... # update 11/03/2024 - removido esses ...
 
-    'corsheaders',    
-]
+ #   'corsheaders',    
+#]
 
-PROJECT_APPS = [ # são os apps que criamos no projeto 
-          'base',		# update 11/03/2024
-          'apps.contas',
+#PROJECT_APPS = [ # são os apps que criamos no projeto 
+ #         'base',		# update 11/03/2024
+  #        'apps.contas',
         # 'apps.myapp',   # Removido esses apps que nao criamos ainda.
-]
+#]
 
 ROOT_URLCONF = 'core.urls'
 
@@ -104,6 +109,7 @@ TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
         'DIRS': [ os.path.join(BASE_DIR, "core/apps/base/templates")],
+        #'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -122,7 +128,7 @@ TEMPLATES = [
 WSGI_APPLICATION = 'core.wsgi.application'
 
 
-AUTH_USER_MODEL = 'contas.MyUser'  # update 11/03/2024
+#AUTH_USER_MODEL = 'contas.MyUser'  # update 11/03/2024
 
 
 # Database
@@ -151,24 +157,61 @@ SESSION_SAVE_EVERY_REQUEST = True
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 
 
-LOGIN_URL = "/login/"
-LOGIN_REDIRECT_URL = "/"
-LOGOUT_REDIRECT_URL = "/login/"
+
+AUTH_USER_MODEL = 'contas.MyUser'
+
+#AUTHENTICATION_BACKENDS = [
+ #   'django.contrib.auth.backends.ModelBackend',
+#]
+
+#AUTHENTICATION_BACKENDS = [
+ #   'contas.backends.EmailBackend',
+#]
+
+AUTHENTICATION_BACKENDS = [
+    "django.contrib.auth.backends.ModelBackend",
+]
+
+
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+
+LOGIN_URL = '/login/'
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/login/'
+
+
+LOGIN_URL = '/accounts/login/'
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/accounts/login/'
+
+
+
+
+#LOGIN_URL = "/login/"
+#LOGIN_REDIRECT_URL = "/"
+#LOGOUT_REDIRECT_URL = "/login/"
 
 #LOGIN_URL = 'login'
 #LOGIN_REDIRECT_URL = '/'
 #LOGOUT_REDIRECT_URL = '/'
 
 
-LOGIN_REDIRECT_URL = '/'
-LOGOUT_REDIRECT_URL = '/contas/login/'
+#LOGIN_REDIRECT_URL = '/'
+#LOGOUT_REDIRECT_URL = '/contas/login/'
+LOGOUT_REDIRECT_URL = '/contas/timeout/'
 
-AUTHENTICATION_BACKENDS = [
-    "django.contrib.auth.backends.ModelBackend",
-]
+#AUTHENTICATION_BACKENDS = [
+ #   "django.contrib.auth.backends.ModelBackend",
+#]
 
-AUTH_USER_MODEL = "contas.MyUser"
 
+
+#AUTH_USER_MODEL = 'contas.MyUser'
+
+#AUTHENTICATION_BACKENDS = [
+ #   'django.contrib.auth.backends.ModelBackend',
+#]
 #AUTH_USER_MODEL = "accounts.MyUser" 
 
 #LOGIN_URL = '/login/'
@@ -196,7 +239,8 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/ 
-STATIC_ROOT = os.path.join(BASE_DIR,'static')
+#STATIC_ROOT = os.path.join(BASE_DIR,'static')
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATIC_URL = '/static/' 
 
 MEDIA_ROOT=os.path.join(BASE_DIR,'media')
@@ -221,7 +265,11 @@ USE_TZ = True
 
 
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
@@ -232,30 +280,31 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 error_logger = logging.getLogger()
 
 def sendmail(data):
-    ...
-data = None 
+ #   ...
+#data = None 
 
-...
-try:
-    data = response.data
-    sendmail(data)
-except Exception as e: 
-    error_logger.error(str(e) + "|" + str(data))
+#...
+#try:
+ #   data = response.data
+  #  sendmail(data)
+#except Exception as e: 
+ #   error_logger.error(str(e) + "|" + str(data))
 
 
 
-def test_logging_view(request):
-    try:
-        data = {'user': 'leticia', 'email': 'leticia@contato.com'}
-        # Força um erro proposital para testar o log
-        raise ValueError("Erro simulado no envio de email")
-    except Exception as e:
+#def test_logging_view(request):
+ #   try:
+  #      data = {'user': 'leticia', 'email': 'leticia@contato.com'}
+   #     # Força um erro proposital para testar o log
+    #    raise ValueError("Erro simulado no envio de email")
+    #except Exception as e:
         # Loga o erro usando o logger configurado
-        logger.error(f"{str(e)} | {str(data)}")
-        return JsonResponse({"status": "error", "message": "Ocorreu um erro."})
+     #   logger.error(f"{str(e)} | {str(data)}")
+      #  return JsonResponse({"status": "error", "message": "Ocorreu um erro."})
     
     # Configuração padrão de Logs 
-LOGGING = { # update 03/11/2024 
+
+ LOGGING = { # update 03/11/2024 
     'version': 1,
     'disable_existing_loggers': False,
     'handlers': {
@@ -289,7 +338,7 @@ REQUESTLOGS = {
 }
 
 
-from django.contrib.messages import constants
+#from django.contrib.messages import constants
 
 MESSAGE_TAGS = {
 	constants.ERROR: 'alert-danger',

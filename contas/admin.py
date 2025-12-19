@@ -1,74 +1,26 @@
-#from django.contrib import admin
-#from .models import Conta
-#from .models import MyUser
-#from django.contrib import admin
-#from .models import MyUser
-
-#from django.contrib import admin
-#from .models import MyUser
 from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin
 from .models import MyUser
 
+
 @admin.register(MyUser)
-class MyUserAdmin(admin.ModelAdmin):
-    list_display = ('email', 'first_name', 'last_name', 'is_staff')
+class MyUserAdmin(UserAdmin):
+    model = MyUser
 
+    list_display = ("id", "username", "email", "is_staff", "is_active")
+    list_filter = ("is_staff", "is_active")
 
+    ordering = ("id",)
 
+    fieldsets = (
+        (None, {"fields": ("username", "email", "password")}),
+        ("Permissões", {"fields": ("is_staff", "is_superuser", "groups", "user_permissions")}),
+        ("Status", {"fields": ("is_active",)}),
+    )
 
-
-
-
-
-
-#@admin.register(Conta)
-#class ContaAdmin(admin.ModelAdmin):
-    #list_display = ('id', 'nome', 'saldo', 'criado_em')
-    #search_fields = ('nome',)
-
-
-#admin.site.register(Conta)
-
-
-#@admin.register(MyUser)
-#class MyUserAdmin(admin.ModelAdmin):
-    #list_display = ('id', 'email','first_name','last_name' 'is_active', 'is_staff')
-    #list_display = ('email', 'is_staff', 'is_active', 'is_superuser')
-
-
-#@admin.register(MyUser)
-#class MyUserAdmin(admin.ModelAdmin):
-    #list_display = ('email', 'first_name', 'last_name', 'is_staff')
-    #search_fields = ('email',)
-    # 
-#@admin.register(MyUser)
-#class MyUserAdmin(admin.ModelAdmin):
-    #list_display = ('email', 'first_name', 'last_name', 'is_staff')
- 
-
-
-   # first_name_fields = ('first_name',)
-   # last_name_fields = ('last_name',)
-   # Required_fields = ('first_name','last_name')
-
-   # obejcts = MyUser.objects
-
-   # def __str__(self):
-        #return self.email
-    
-   # def get_full_name(self):
-       # return f"{self.first_name} {self.last_name}"
-
-   # first_name = models.CharField(max_length=150, blank=True)
-   # last_name = models.CharField(max_length=150, blank=True)
-
-   # is_active = models.BooleanField(default=True)
-   # is_staff = models.BooleanField(default=False)
-
-   # objects = MyUserManager()   
-    
-
-
-
-
-# Register your models here.
+    add_fieldsets = (
+        (None, {
+            "classes": ("wide",),
+            "fields": ("username", "email", "password1", "password2"),
+        }),
+    )

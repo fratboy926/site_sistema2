@@ -5,7 +5,7 @@
 <h1>Templates Page 1 </h1>
 
 {% if user.is_authenticated %}
-      <h1>ola bem vindo {{user.first_name }} {{user.last_name }}, </h1>
+      <h1>ola bem vindo {{user.username }} {{user.last_name }}, </h1>
 {% else %}
       <h1>bem vindo, ola visitante</h1>
 {% endif %}
